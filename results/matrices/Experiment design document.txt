@@ -1,0 +1,77 @@
+Final Version
+
+ 1. Objectives
+
+ Study the effect of changing Threshold in the Quadtree algorithm on compression ratio, quality (RMSE), coded size, and execution time for both images and videos.
+ Compare the Quadtree algorithm against the Uniform Quantizer baseline (controlled by K) using the same datasets and main factors.
+ Evaluate whether Quadtree outperforms Uniform Quantizer on the Rate–Distortion curve (RMSE vs. CR).
+ Record and store all measurements and outputs in structured tables for reproducible analysis and reporting.
+
+2. Main Factors to Be Measured and Stored
+
+ Total execution time (Time of execution).
+ Encoding execution/process time factor (encode_time ).
+ Decoding/Compression execution/process factor (decode_time).
+ Compression ratio (CR).
+ Number of bits before compression.
+ Number of bits after compression.
+ Root Mean Square Error (RMSE).
+ Original size of the image or video.
+ Size of the coded image or video.
+ Original image or video in matrix format.
+ Dimensions of the original image or video.
+ Output (reconstructed) image or video.
+ Percentage of Size Reduction = (1-(1/CR))100.
+
+  3. Number of Main Experiments
+
+ 2 main experiments: one for videos, and one for images.
+
+  4. Individual Internal Variable Factors
+
+ For Quadtree: Threshold (values to be filled in later).
+ For Uniform: K (values to be filled in later).
+
+  5. Data Set
+
+ Data set : Images data set , Videos Data set.
+
+ 6. Required Tables
+
+ Table_quadtree (2 tables: one for images, one for videos):
+ Records all main factors for each value of Threshold.
+ Purpose: Study the effect of changing Threshold.
+
+
+ Table_uni_quad (2 tables: one for images, one for videos):
+ Computes the Cartesian product of Threshold and K, producing ordered tuples (Threshold, K) with Threshold first.
+ Executes both algorithms for each tuple.
+ Stores all main factors with the suffix _algorithmname (example: RMSE_quad, RMSE_uniform).
+
+Genral rule:
+Store numbers in excels sheets for every table 
+
+
+  7. Fixed Factors Rule
+
+ Any internal factor not mentioned anywhere in the experiment is a fixed (constant) factor.
+
+  8. Visualizations and Comparisons
+
+Generated separately for images and videos:
+
+ Rate–Distortion Curve (RMSE vs. CR): Plots Quadtree and Uniform on one graph for direct comparison (the lower curve is better).
+ Threshold Effect Plots (from Table_quadtree):
+ Threshold vs. CR and Threshold vs. RMSE.
+ Threshold vs. Percentage of Size Reduction.
+ Threshold vs. execution time (encoding and decoding).
+ Split/leaf bit share vs. Threshold (to analyze tree overhead for the report).
+
+
+ Algorithm Comparison Plots (from Table_uni_quad):
+ Direct comparisons of Quadtree vs. Uniform across RMSE (RMSE_quad vs. RMSE_uniform), CR, Number of bits after compression, Percentage of Size Reduction, and execution time.
+
+
+ Visual Quality Comparisons (Visual Outputs):
+ Side-by-side display of original vs. reconstructed outputs for both algorithms.
+ Block outlines plotted on 3 sample images (or frames) to examine blockiness against RMSE.
